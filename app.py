@@ -1,3 +1,4 @@
+
 # Ice Cream Sales Prediction - Streamlit App
 
 import streamlit as st
@@ -5,7 +6,7 @@ import pandas as pd
 import joblib
 
 # Load saved model
-model = joblib.load('icecream_model.pkl')
+model = joblib.load("icecream_model.pkl")
 
 # Application title
 st.title("Ice Cream Sales Prediction")
@@ -31,17 +32,20 @@ advertisements = st.number_input(
 # Prediction button
 if st.button("Predict Sales"):
 
+    # Create input DataFrame
     input_data = pd.DataFrame({
-        'Temperature': [temperature],
-        'Advertisements': [advertisements]
+        "Temperature": [temperature],
+        "Advertisements": [advertisements]
     })
 
+    # Predict sales
     prediction = model.predict(input_data)
 
-    # Sales is in hundreds of rupees
+    # Display result
     st.success(
-        f"Predicted Daily Sales: ₹{prediction[0]*100:.2f}"
+        f"Predicted Daily Sales: ₹{prediction[0] * 100:.2f}"
     )
 
 # Footer
 st.write("Polynomial Regression using Machine Learning")
+
