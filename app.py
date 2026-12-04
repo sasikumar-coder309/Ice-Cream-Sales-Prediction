@@ -6,7 +6,7 @@ import pandas as pd
 import joblib
 
 # Load saved model
-model = joblib.load("icecream_model.pkl")
+model = joblib.load("ice_cream_model.pkl")
 
 # Application title
 st.title("Ice Cream Sales Prediction")
